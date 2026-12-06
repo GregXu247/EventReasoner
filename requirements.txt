@@ -1,0 +1,15 @@
+# Main environment (SFT, GRPO, evaluation, zero-shot baselines). Python 3.10.
+# Exact versions of every installed package: requirements-lock.txt
+ms-swift==4.2.2
+vllm==0.19.1
+torch==2.10.0
+torchvision==0.25.0
+transformers==5.8.1
+peft==0.19.1
+trl==0.29.1
+accelerate==1.14.0
+qwen-vl-utils==0.0.14
+av==17.1.0
+numpy==2.2.6
+pillow==11.3.0
+# rendering/ and dataset_construction/ only need numpy + pillow (nltk for dataset_construction/make_wordnet_hypernyms.py)

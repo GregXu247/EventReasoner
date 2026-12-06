@@ -1,0 +1,8 @@
+The question text and annotations in this directory (eventreasoner24k_train.jsonl,
+eventreasoner24k_val.jsonl) are licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+
+Full legal text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+The N-ImageNet event recordings and ImageNet images referenced by path in these
+files are not included and remain under their original licenses and terms of use.
