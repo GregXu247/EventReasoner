@@ -64,7 +64,7 @@ export PIN_RANK_DEVICE=1 PYTHONPATH="$S/rank_device_pin:$S:$SWIFT_REPO:${PYTHONP
 cd "$SWIFT_REPO"
 set +e
 swift rlhf \
-    --rlhf_type grpo --model "$MODEL" --dataset "$DATASET" \
+    --rlhf_type grpo --model "$MODEL" --model_type qwen3_vl --dataset "$DATASET" \
     --external_plugins "$S/nimagenet_reward_plugin.py" \
     "${REWARDS[@]}" \
     --system "$SYS" \

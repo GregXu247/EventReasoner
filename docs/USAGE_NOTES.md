@@ -40,7 +40,7 @@ Environment: `scripts/setup_env.sh`, `requirements.txt`, `ENVIRONMENT.md`.
 - Reported setting: 3 epochs, 1875 steps, the last checkpoint is the SFT adapter.
 
 ### scripts/merge_lora.sh `<base_model> <adapter_ckpt> <output_dir>`
-- `swift export --merge_lora true` on CPU. Out: a full merged model directory.
+- `swift export --merge_lora true` on CPU, model type `qwen3_vl` (override with `MODEL_TYPE`). Out: a full merged model directory.
 
 ### training/run_nimagenet_grpo.sh
 - Env: `RUN_KIND`, `MODEL` (merged SFT model; use the base model for RL without SFT), `DATASET` (GRPO jsonl, 20000 rows),
@@ -56,6 +56,7 @@ Environment: `scripts/setup_env.sh`, `requirements.txt`, `ENVIRONMENT.md`.
 
 ### evaluation/infer_baselines.py
 - In: ms-swift eval jsonl, model dir, system-prompt file; `--shard i --num-shards N`; greedy, 1024 new tokens, max len 8192.
+  `--model-type` sets the ms-swift model type when the model directory has no `args.json` (e.g. models merged from the released LoRA weights).
 - Out: input rows + `completions`, `finish_reason`, `prompt_tokens` (+ `error`).
 
 ### evaluation/score_nimagenet.py

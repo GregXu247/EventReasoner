@@ -41,7 +41,7 @@ NSH=${#GPU_LIST[@]}
 pids=()
 for i in "${!GPU_LIST[@]}"; do
   CUDA_VISIBLE_DEVICES=${GPU_LIST[$i]} python -u "$S/infer_baselines.py" --manifest "$DATA" --out "$OUT/val_shard$i.jsonl" --shard "$i" \
-    --num-shards "$NSH" --model "$MODEL" --system-prompt-file "$SYS" --temperature 0 --max-tokens 1024 \
+    --num-shards "$NSH" --model "$MODEL" --model-type qwen3_vl --system-prompt-file "$SYS" --temperature 0 --max-tokens 1024 \
     --max-model-len 8192 > "$OUT/logs/shard$i.out" 2>&1 & pids+=($!)
 done
 for p in "${pids[@]}"; do wait "$p"; done

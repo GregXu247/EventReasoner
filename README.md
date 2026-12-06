@@ -6,6 +6,7 @@ This repository contains:
 
 - **EventReasoner-24K**: 24,000 questions on N-ImageNet recordings (20,000 train, 4,000 validation). Each question refers to a target object through contextual, functional, or spatial cues, and its category label serves as the verifiable answer.
 - **Code** for question construction, event rendering, supervised fine-tuning (SFT), GRPO training, and evaluation, built on [ms-swift](https://github.com/modelscope/ms-swift) and [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct).
+- **LoRA weights** of the SFT and GRPO stages, on the [Releases](https://github.com/GregXu247/EventReasoner/releases) page.
 
 ## Results
 
@@ -16,6 +17,23 @@ Accuracy (%) on the EventReasoner-24K validation set:
 | Qwen3-VL-4B (base) | 4.32 | 4.43 | 8.28 | 5.28 |
 | + SFT | 15.32 | 18.56 | 22.82 | 19.10 |
 | + SFT + GRPO (EventReasoner) | **28.29** | **31.42** | **35.79** | **32.00** |
+
+## Weights
+
+| File | Content |
+|---|---|
+| [eventreasoner_sft_lora.zip](https://github.com/GregXu247/EventReasoner/releases/latest/download/eventreasoner_sft_lora.zip) | SFT LoRA (rank 8, language and vision modules) on Qwen3-VL-4B-Instruct |
+| [eventreasoner_grpo_lora.zip](https://github.com/GregXu247/EventReasoner/releases/latest/download/eventreasoner_grpo_lora.zip) | GRPO LoRA (rank 8, language model) on the SFT-merged model |
+
+The GRPO LoRA is applied on top of the merged SFT model. To evaluate the full model, unzip both files and run:
+
+```bash
+BASE=<Qwen3-VL-4B-Instruct dir> SFT_LORA=eventreasoner_sft_lora GRPO_LORA=eventreasoner_grpo_lora \
+DATA=jsonl/val.jsonl OUT=eval/eventreasoner \
+bash evaluation/eval_nimagenet_grpo_ckpt.sh
+```
+
+`jsonl/val.jsonl` is built in steps 1 and 2 of [Usage](#usage). To use the model directly, merge the two adapters in order with `scripts/merge_lora.sh` and load the result like Qwen3-VL-4B-Instruct. Use the system prompt in `prompts/system_prompt.txt`, a rendered event image, and the question followed by `Answer with the object category name.` as the user turn.
 
 ## Repository layout
 

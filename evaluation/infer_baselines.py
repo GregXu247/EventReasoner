@@ -30,6 +30,7 @@ def main() -> None:
     parser.add_argument("--num-shards", type=int, default=1)
     parser.add_argument("--limit", type=int, default=0, help=">0: only first N rows of the (sharded) manifest")
     parser.add_argument("--model", required=True)
+    parser.add_argument("--model-type", default=None, help="ms-swift model_type, needed when the model directory has no args.json")
     parser.add_argument("--system-prompt-file", required=True)
     parser.add_argument("--num-samples", type=int, default=1)
     parser.add_argument("--temperature", type=float, default=0.0)
@@ -65,6 +66,7 @@ def main() -> None:
         max_model_len=args.max_model_len,
         enforce_eager=True,
         mm_processor_cache_gb=0,
+        **({"model_type": args.model_type} if args.model_type else {}),
         **({"tensor_parallel_size": args.tp} if args.tp > 1 else {}),
         **({"engine_kwargs": engine_kwargs} if engine_kwargs else {}),
     )
